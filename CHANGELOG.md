@@ -1,5 +1,31 @@
 # Changelog
 
+## [v2.2.0] - 2026-12-07
+
+### Features
+
+- **Uptrace v2.2.0** - Deploy Uptrace v2.2.0 by default. It is the same build as v2.2.0-rc.1; see
+  the [Uptrace changelog](https://github.com/uptrace/uptrace/blob/master/CHANGELOG.md) for its
+  changes.
+
+### Bug Fixes
+
+- **Graceful shutdown** - Set `terminationGracePeriodSeconds` to 60 by default
+  (`uptrace.terminationGracePeriodSeconds`). Uptrace v2.2 takes up to 45s to stop with its default
+  shutdown timeouts, and the Kubernetes default of 30s killed it before it finished.
+
+### Upgrading
+
+- Read [Upgrading to v2.2.0](https://uptrace.dev/get/hosted/upgrade#upgrading-to-v220) first.
+  `helm upgrade --wait` runs the expand steps in the pre-upgrade Job and the rest of `migrate up`
+  in the post-upgrade Job. Until the post-upgrade Job finishes its backfills, monitor checks and
+  some saves wait.
+- The chart's default config uses none of the keys that v2.2 renames or removes. If your values
+  set `ch_cluster.zones`, a replica's `zone`, `kafka.placement` `single_zone` or
+  `genai.alerts.thinking`, rename or remove them as `uptrace config fix` describes.
+- If you set the PostgreSQL column `users.super_admin` by hand, list those users under
+  `uptrace.config.auth.site_admins` before you upgrade: the migration drops the column.
+
 ## [v2.1.0] - 2026-11-14
 
 ### Features
