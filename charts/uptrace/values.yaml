@@ -335,6 +335,11 @@ uptrace:
   tolerations: []
   affinity: {}
 
+  # How long Kubernetes waits for Uptrace to stop before it kills the pod. Keep
+  # it above the sum of service.shutdown.delay, servers_timeout, drain_timeout
+  # and close_timeout: 45s with the defaults of Uptrace v2.2.
+  terminationGracePeriodSeconds: 60
+
   config:
     # =============================================================================
     # Uptrace Configuration
